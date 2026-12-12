@@ -2,7 +2,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script><style>
 body{margin:0;background:#07060f;color:#fff;font:15px system-ui;display:flex;align-items:center;justify-content:center;height:100vh;overflow:hidden;touch-action:none;user-select:none}
 #box{position:relative;width:min(100vw,177.7vh);aspect-ratio:16/9}canvas{width:100%;height:100%}
-#ui{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:10px;background:radial-gradient(#2a1a5ecc,#07060fee);overflow:auto}
+#ui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:10px;background:radial-gradient(#2a1a5ecc,#07060fee);overflow:auto}
 h1{margin:4px;font-size:30px;letter-spacing:3px;background:linear-gradient(90deg,#4ff0ff,#ff5ad0);-webkit-background-clip:text;color:transparent}
 button{font:700 14px system-ui;color:#fff;background:linear-gradient(#6a4bd8,#3a2478);border:2px solid #a48cff;border-radius:12px;padding:8px 16px;cursor:pointer;box-shadow:0 4px 0 #1b1040;transition:.15s}
 button:hover{transform:translateY(-2px);filter:brightness(1.2)}button:disabled{opacity:.35}
@@ -168,13 +168,13 @@ function draw(){const l=LC[S.loc],hs=(h,s,v)=>`hsl(${h},${s}%,${v}%)`,gr=g.creat
  if(!L.boss){box(L.end-70,L.endY-90,6,90,'#fff');box(L.end-64,L.endY-90,44,28,'#7dff4f',18)}
  if(!(p.inv%10>5))hero(p.x,p.y,p.vx&&p.on,!p.on,p.dir);if(p.gun)box(p.x+(p.dir>0?18:-14),p.y+20,22,6,'#4ff0ff',10);
  fx=fx.filter(f=>{f.x+=f.vx;f.y+=f.vy+=.25;box(f.x,f.y,4,4,f.c);return--f.t>0});g.restore();
- g.fillStyle='#fff';g.font='bold 20px system-ui';g.fillText(`Уровень ${lvl}   🪙 ${got}${p.gun?'   F — огонь':''}`,16,30);
+ g.fillStyle='#fff';g.font='bold 20px system-ui';g.fillText(`Уровень ${lvl}   💰 ${got}${p.gun?'   F — огонь':''}`,16,30);
  if(z&&z.hp>0&&p.x>L.arena-300){box(230,46,500,16,'#300');box(230,46,500*z.hp/z.max,16,'#ff3b6b',12);g.fillStyle='#fff';g.fillText(z.big?'БОСС':'МИНИ-БОСС',430,84)}}
 function screen(title,html,btns){ui.style.display='flex';ui.innerHTML=`<h1>${title}</h1><div>${html}</div><div class="row"></div>`;
  for(const [n,f,off,col] of btns){const b=document.createElement('button');b.textContent=n;b.disabled=!!off;if(col)b.style.borderColor=col;b.onclick=()=>{b.blur();f()};ui.lastChild.append(b)}}
-function menu(){state='menu';$('#pad').className='';music(0);screen('НЕОН РАННЕР 2',`🪙 ${S.coins}`,[['▶ Играть',()=>start(S.open)],['Уровни',()=>levels((S.open-1)/20|0)],['🎰 Скины',()=>shop('СКИНЫ',SK,'skins','skin',100)],['🎰 Локации',()=>shop('ЛОКАЦИИ',LC,'locs','loc',150)],['⭐ Поддержать',donate],[S.music?'🔊 Музыка: вкл':'🔇 Музыка: выкл',()=>{S.music=!S.music;save();menu()}]])}
+function menu(){state='menu';$('#pad').className='';music(0);screen('НЕОН РАННЕР 2',`💰 ${S.coins}`,[['▶ Играть',()=>start(S.open)],['Уровни',()=>levels((S.open-1)/20|0)],['🎰 Скины',()=>shop('СКИНЫ',SK,'skins','skin',100)],['🎰 Локации',()=>shop('ЛОКАЦИИ',LC,'locs','loc',150)],['⭐ Поддержать',donate],[S.music?'🔊 Музыка: вкл':'🔇 Музыка: выкл',()=>{S.music=!S.music;save();menu()}]])}
 function levels(pg){screen('УРОВНИ',`${pg+1} / 10`,[...Array(20)].map((_,i)=>{const n=pg*20+i+1;return[(n%10==0?'👹 ':n%5==0?'👺 ':'')+n,()=>start(n),n>S.open]}).concat([['◀',()=>levels(pg-1),!pg],['▶',()=>levels(pg+1),pg==9],['Назад',menu]]))}
-function shop(title,list,own,cur,price,msg=''){screen(title,`🪙 ${S.coins} · открыто ${S[own].length}/${list.length}<br>${msg}`,
+function shop(title,list,own,cur,price,msg=''){screen(title,`💰 ${S.coins} · открыто ${S[own].length}/${list.length}<br>${msg}`,
  [[`🎰 Крутить за ${price}`,()=>roll(title,list,own,cur,price),S.coins<price,'#ffd84a'],['Назад',menu],...S[own].map(i=>[(S[cur]==i?'✓ ':'')+list[i].n,()=>{S[cur]=i;save();shop(title,list,own,cur,price)},0,RC[list[i].r]])])}
 function pick(list){let x=R()*100,r=0;while(x>=W[r])x-=W[r++];const a=list.map((_,i)=>i).filter(i=>list[i].r==r);return a[R()*a.length|0]}
 function roll(title,list,own,cur,price){if(spin)return;spin=true;S.coins-=price;const win=pick(list),dup=S[own].includes(win);if(dup)S.coins+=price*.4|0;else S[own].push(win);save();
